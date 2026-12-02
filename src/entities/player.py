@@ -3,6 +3,16 @@ from src.settings import COLORS
 
 
 class Player:
+    def get_interact_rect(self) -> pygame.Rect:
+        offsets = {
+            "down": (0, 12),
+            "up": (0, -10),
+            "left": (-10, 0),
+            "right": (12, 0),
+        }
+        ox, oy = offsets[self.facing]
+        return pygame.Rect(self.rect.x + ox, self.rect.y + oy, 10, 10)
+    
     def __init__(self, x: float, y: float):
         self.pos = pygame.math.Vector2(x, y)
         # Hitbox 12x12 (lebih kecil dari tile 16x16 agar mudah melewati lorong sempit)

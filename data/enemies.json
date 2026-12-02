@@ -1,0 +1,32 @@
+{
+  "bazer": {
+    "name": "Bazer Patrol",
+    "tier": "grunt",
+    "hp": 35,
+    "atk": 8,
+    "def": 2,
+    "exp": 15,
+    "skills": ["Basic Strike"],
+    "description": "Unit patroli tingkat rendah antek Wowox. Lemah jika dihadapi satu per satu."
+  },
+  "terwok": {
+    "name": "Terwok Enforcer",
+    "tier": "elite",
+    "hp": 70,
+    "atk": 14,
+    "def": 6,
+    "exp": 40,
+    "skills": ["Suppressive Bash", "Riot Guard"],
+    "description": "Pasukan elit penjaga wilayah jajahan dengan perisai energi berat."
+  },
+  "lickers": {
+    "name": "Commander Lickers",
+    "tier": "mini_boss",
+    "hp": 140,
+    "atk": 18,
+    "def": 8,
+    "exp": 120,
+    "skills": ["Opportunist Strike", "Sycophant's Tribute"],
+    "description": "Antek penjilat yang rela menjual harga diri demi suntikan teknologi Wowox."
+  }
+}

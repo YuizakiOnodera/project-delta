@@ -1,0 +1,38 @@
+{
+  "npc_intel": {
+    "speaker": "KaDeEm",
+    "lines": [
+      "Syukurlah kau selamat! Reruntuhan ini dulunya pusat riset Indtech.",
+      "Pasukan Bazer dan Terwok patroli di tiap sektor, dan Ketua DPR menjaga gerbang selatan.",
+      "Cek peti suplai di sekitar sini untuk mengambil gear lama sebelum menantang Lickers (DPR)!"
+    ]
+  },
+  "chest_weapon": {
+    "speaker": "Sistem Suplai",
+    "lines": [
+      "Peti logam berkarat terbuka!",
+      "Kamu mendapatkan [Vibro-Keris Mk.I] dan 2x [Nano-Patch]!"
+    ]
+  },
+  "chest_supply": {
+    "speaker": "Sistem Suplai",
+    "lines": [
+      "Menemukan kotak medis darurat era Indtech!",
+      "Kamu mendapatkan 1x [Nano-Patch]!"
+    ]
+  },
+  "chest_empty": {
+    "speaker": "Info",
+    "lines": [
+      "Peti ini sudah kosong."
+    ]
+  },
+  "boss_lickers": {
+    "speaker": "Commander Lickers (DPR)",
+    "lines": [
+      "Hmph, sisa-sisa Warga Negara Indtech masih berani berkeliaran?",
+      "Berkat kemurahan hati Tuan Wowox, kekuatanku jauh melampaui kalian!",
+      "Akan kuhancurkan harapan kalian di gerbang ini!"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "nano_patch": {
+    "name": "Nano-Patch",
+    "type": "consumable",
+    "heal_hp": 45,
+    "description": "Perban nanoteknologi standar medis Indtech. Memulihkan 45 HP."
+  },
+  "vibro_keris": {
+    "name": "Vibro-Keris Mk.I",
+    "type": "weapon",
+    "bonus_atk": 6,
+    "description": "Senjata bilah bergetar frekuensi tinggi warisan pejuang Indtech (+6 ATK)."
+  }
+}
