@@ -21,7 +21,7 @@ Set in the post-tech ruins of **Indtech**—a once-advanced technological nation
 
 ```bash
 # 1. Clone repository
-git clone [https://github.com/USERNAME_KAMU/project-delta.git](https://github.com/USERNAME_KAMU/project-delta.git)
+git clone [https://github.com/YuizakiOnodera/project-delta.git](https://github.com/YuizakiOnodera/project-delta.git)
 cd project-delta
 
 # 2. Create and activate virtual environment
