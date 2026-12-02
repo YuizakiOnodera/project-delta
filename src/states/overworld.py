@@ -1,4 +1,5 @@
 import json
+import random
 from pathlib import Path
 import pygame
 from src.settings import TILE_SIZE, COLORS
@@ -6,7 +7,6 @@ from src.entities.player import Player
 from src.entities.npc import MapEntity
 from src.ui.dialogue_box import DialogueBox
 
-# 0: Rumput | 1: Reruntuhan/Pohon | 2: Jalan Beton | 3: Peti Suplai
 WORLD_MAP = [
     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 3, 1],
@@ -27,14 +27,15 @@ WORLD_MAP = [
 
 
 class OverworldState:
-    def __init__(self, on_start_battle=None):
+    def __init__(self, player: Player, on_start_battle):
+        self.player = player
         self.on_start_battle = on_start_battle
         self.dialogues = self._load_json("data/dialogues.json")
+        self.items_data = self._load_json("data/items.json")
         self.dialogue_box = DialogueBox()
         self.opened_chests: set[tuple[int, int]] = set()
-        self.inventory: list[str] = []
+        self.encounter_timer = 0.0
 
-        self.player = Player(2 * TILE_SIZE + 2, 2 * TILE_SIZE + 2)
         self.entities = [
             MapEntity(4, 2, (52, 199, 145), "npc_intel", is_boss=False),
             MapEntity(17, 12, (214, 54, 68), "boss_lickers", is_boss=True),
@@ -45,8 +46,7 @@ class OverworldState:
         self._build_collisions()
 
     def _load_json(self, relative_path: str) -> dict:
-        path = Path(relative_path)
-        with path.open("r", encoding="utf-8") as f:
+        with Path(relative_path).open("r", encoding="utf-8") as f:
             return json.load(f)
 
     def _build_collisions(self):
@@ -65,45 +65,43 @@ class OverworldState:
         for entity in self.entities:
             self.obstacles.append(entity.rect)
 
-    def _trigger_dialogue(self, key: str, on_complete=None):
+    def trigger_dialogue(self, key: str, on_complete=None):
         data = self.dialogues[key]
         self.dialogue_box.start(data["speaker"], data["lines"], on_complete)
+
+    def remove_boss(self):
+        self.entities = [e for e in self.entities if not e.is_boss]
+        self._build_collisions()
 
     def _interact(self):
         interact_zone = self.player.get_interact_rect()
 
-        # 1. Cek interaksi dengan NPC atau Mini-Boss
         for entity in self.entities:
             if interact_zone.colliderect(entity.rect):
                 if entity.is_boss:
-                    self._trigger_dialogue(
+                    self.trigger_dialogue(
                         entity.dialogue_key,
-                        on_complete=lambda: self._trigger_boss_battle("lickers"),
+                        on_complete=lambda: self.on_start_battle("lickers"),
                     )
                 else:
-                    self._trigger_dialogue(entity.dialogue_key)
+                    self.trigger_dialogue(entity.dialogue_key)
                 return
 
-        # 2. Cek interaksi dengan Peti Harta
         for coord, rect in self.chest_rects.items():
             if interact_zone.colliderect(rect):
                 if coord in self.opened_chests:
-                    self._trigger_dialogue("chest_empty")
+                    self.trigger_dialogue("chest_empty")
                 else:
                     self.opened_chests.add(coord)
                     if coord == (6, 6):
-                        self.inventory.extend(["vibro_keris", "nano_patch", "nano_patch"])
-                        self._trigger_dialogue("chest_weapon")
+                        self.player.add_item("vibro_keris", self.items_data["vibro_keris"])
+                        self.player.add_item("nano_patch", self.items_data["nano_patch"])
+                        self.player.add_item("nano_patch", self.items_data["nano_patch"])
+                        self.trigger_dialogue("chest_weapon")
                     else:
-                        self.inventory.append("nano_patch")
-                        self._trigger_dialogue("chest_supply")
+                        self.player.add_item("nano_patch", self.items_data["nano_patch"])
+                        self.trigger_dialogue("chest_supply")
                 return
-
-    def _trigger_boss_battle(self, enemy_id: str):
-        if self.on_start_battle:
-            self.on_start_battle(enemy_id)
-        else:
-            print(f"[EVENT] Pertarungan dimulai melawan: {enemy_id}! Inventory: {self.inventory}")
 
     def handle_event(self, event: pygame.event.Event):
         if event.type == pygame.KEYDOWN and event.key in (
@@ -119,8 +117,20 @@ class OverworldState:
     def update(self, dt: float):
         if self.dialogue_box.active:
             self.dialogue_box.update(dt)
-            return  # Kunci pergerakan pemain saat dialog terbuka
-        self.player.update(dt, self.obstacles)
+            return
+
+        moved = self.player.update(dt, self.obstacles)
+        if moved:
+            tile_x = self.player.rect.centerx // TILE_SIZE
+            tile_y = self.player.rect.centery // TILE_SIZE
+            # Random encounter hanya terjadi saat berjalan di area rumput (tile == 0)
+            if WORLD_MAP[tile_y][tile_x] == 0:
+                self.encounter_timer += dt
+                if self.encounter_timer >= 2.8:
+                    self.encounter_timer = 0.0
+                    if random.random() < 0.45:
+                        enemy = "bazer" if random.random() < 0.7 else "terwok"
+                        self.on_start_battle(enemy)
 
     def draw(self, surface: pygame.Surface):
         for row_idx, row in enumerate(WORLD_MAP):
