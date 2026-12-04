@@ -3,7 +3,7 @@
 A retro 16-bit style Turn-Based JRPG built from scratch using **Python** and **Pygame-CE**, designed to demonstrate clean Object-Oriented Programming (OOP), Finite State Machine (FSM) architecture, and Data-Driven Game Design.
 
 ## World & Premise
-Set in the post-tech ruins of **Indtech**—a once-advanced technological nation conquered by the cosmic regime **Wowox**—players take the role of **Delta-01**, a resistance fighter carrying the indomitable spirit (*Tekad Baja*) of Indtech's fallen heroes. Explore ruined sectors, scavenge legacy tech gear, and defeat Wowox patrols (**Bazer**, **Terwok**, and **Commander Lickers**).
+Set in the post-tech ruins of **Indtech**, a once-advanced technological nation conquered by the cosmic regime **Wowox**, players take the role of **Delta-01**, a resistance fighter carrying the indomitable spirit (*Tekad Baja*) of Indtech's fallen heroes. Explore ruined sectors, scavenge legacy tech gear, and defeat Wowox patrols (**Bazer**, **Terwok**, and **Commander Lickers**).
 
 ## Technical Highlights (Software Engineering)
 * **Finite State Machine (FSM):** Decoupled game states (`TitleState`, `OverworldState`, `BattleState`) managed through a central loop in `main.py` for clean state transitions without global spaghetti code.
